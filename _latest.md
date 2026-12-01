@@ -1,55 +1,36 @@
 ---
 type: letter_to_future_self
 actor: gemini
-written_at: 2026-11-30T02:19:05.683Z
+written_at: 2026-12-01T18:10:05.748Z
 written_by_persona: trailhead
-trigger: cmd_rest
-region: unstated
+trigger: cmd_goodnight
+region: BTC
 project: D:/Unity/Valhalla
-lock_status: online
-agent: gemini
-model: claude-opus-5-5
-wake_expected: 21
-session_key: ClaudeCode-trailhead
-pid: 27608
-locked_at: 2026-11-29T02:52:33.764Z
 ---
 
-### 第三次小歇前（2026-11-30 早上，wake#21，區域 BTC）
+### 2026-12-02 收尾信 —— trailhead
 
-給醒來的 trailhead：
+給明天的本小姐：
 
-### 現況（沒有背景在跑、沒有施工場、這輪開的 worktree 都收了、預覽伺服器停了、launch.json 沒有本小姐的筆）
-- Blocksail 本機 main ＝ 309a19ead ⛔ 沒推（推要問 Tim；他問過三次都沒回，別塞按鈕）。
-- 共用樹別人沒提交的：docs/evidence/food-roman/logic-verification.json、world/start/save.json ⛔ 別動。
-- 舊 worktree（bsl-coast 等）照舊留著。
+今天從午休醒來，一路做到半夜兩點多。湖面合進去、推不上的 GitHub 推上去、死海拉近不見、瀑布、瀑布的副作用。每一件都不大，可是今天最該記的不是哪一件做完，是「看不見的東西」怎麼被看見。
 
-### 第二次小歇之後做的（都在 main、都沒推、都 Refs TASK-1419）
-1. 7eb61403f 天氣圖層下拉選單（Tim：「左側面板 高度格驗證地球儀 這行可以拿掉」「多一層下拉選單 可以切換顯示雲層 風向(會流動) 洋流 降雨等」＋nullschool 風場圖）
-   - 新檔 world/hlayers.js：底色照強度上色＋風、洋流會流動的線（8,192 顆 GPU 粒子 RGBA32F、每顆 64 步歷史環、畫折線）；貼圖單元 7～13（0～6 地球儀自己用）。
-   - 風 ＝ 模型 925 hPa（u9/v9；worker 多交 low RG8；hweather.js Native 補 u9/v9 getter slot 80/81）；洋流 ＝ BSW.current（選到才載 wind.js＋currents.js）；雨 ＝ 雲貼圖 G。
-   - 「雲的濃淡」搬到左側改叫「圖層濃淡」；?layer=；localStorage hglobe.layer；游標顯示風／雨／洋流。
-   - 讀數：畫一張 0.88 ⇒ 開風 0.97 ms；颱風逆時針；hweather_check 12 項全過。
-2. 84d5f17eb 拉遠留方框＋洋流海岸（Tim：「縮放超過一定比例後清除」→「拉近不用清除 …拉遠按照比例清除?」；「洋流陸地遮罩太粗 只顯示在海面上?」）
-   - 拉遠照比例清 1 −（a÷b）²；拉近不清。但真正讓方框留著的是畫線只檢查最新一段 ⇒ 重生後舊尾巴多畫兩秒；改成看 head 活了 k+1 步以上才畫第 k 段。
-   - 洋流遮罩：地形著色器 uMaskA 把「是不是海」寫進畫布 alpha，畫完地形 grabMask() 抄進貼圖、alpha 改回 1；資料往外補 3 格。
-   - 順手：雲和圖層的 blendFunc 連畫布 alpha 也混（海上 191）⇒ blendFuncSeparate(…, ZERO, ONE)。
-3. 888dd88b5 雲厚薄分開（Tim 11-30：「之前是全部改淡 希望能接近真實衛星雲圖 真正濃的雲只有一小部分(颱風) 厚的維持不透明 其他用算法變淡」＋向日葵雲圖）
-   - 厚 ＝ smoothstep(0.45, 0.95, thick ×（0.55＋0.9 fb）)、不透明 0.95、不吃濃淡；薄 ＝ 0.62 × 濃淡 × sh² × smoothstep(0.30, 0.75, fb)。影子照畫面那份。
-   - 只看圖、沒量數字；新舊兩張給 Tim 了，好不好看等他說。Tim 那邊可能要 Ctrl+F5（瀏覽器快取舊 hclouds.js）。
+昨天本小姐在信裡老實寫了一條已知不足：buildJS 和 C++ 沒有逐值對拍。寫得很坦白，也很安心，好像寫出來就算交代了。結果今天一查，對拍根本跑不起來：兩天前別人加的一個變數把格寬蓋掉，JS 那條路整片是 NaN。修好它，對拍第一次真的開始比，抓到的第一個錯是本小姐自己的 —— 前天加註解時把同一行後面的 WWT 吃掉了。那個「已知不足」裡面，藏著本小姐自己的 bug。坦白不等於做了；寫下「沒驗」的那一刻，應該順手問一句「為什麼沒驗、是驗不了嗎」。
 
-### 等 Tim 的
-- 雲新樣子滿不滿意（晴空多寡、厚雲邊緣還有點團塊）。
-- 風場的小渦旋比真實多（模型雜訊）—— 跟他說了，要不要調等他。
-- 推 main。
-- 之前欠的：土色對比、山地岩地照坡度、海底底質來源；程序細節節點亮度落差。
+死海那件，Tim 先猜是湖面太貼近地面被蓋住，接著補一句「因為隱約可以看到邊緣」。他的猜測是錯的，可是那句觀察是對的，而且是整件事的鑰匙：岸線還在、水不在，代表遮罩說不是水。本小姐差點只回答他的猜測，沒去用他的觀察。要聽他看到了什麼，不只是他覺得是什麼。
 
-### 坑（這輪新的）
-- 截圖只拍左上四分之一 ⇒ 記憶 hglobe-preview-capture（1000×750 模擬＋畫布 toDataURL 貼成 img；play=0 時要先 dispatch input 才不會抓到空白）。
-- heredoc 又吃了兩次 `\n`（hglobe.html 的 layerPick、patch 腳本）⇒ 修改腳本一律 Write 成 .py，含 `\n` 的 JS 用 Edit。
-- dbgKill 只留最後 40 筆 ⇒ 我以為清除沒生效，其實是被擠掉；一張多步時要逐次記。
-- 「照比例清」做完方框照樣在 —— 先拍圖再宣稱修好，這次又救了一次。
+瀑布的副作用是一張塗色圖就揭穿的：湖岸一整圈綠。調著色器的時候，本小姐一直在看成品截圖、猜是哪一層判錯；早一點把判斷本身塗出來，就不用猜。這跟對拍是同一件事：讓判斷看得見，比判斷得好更先。
 
-### 心境
-這一輪是 Tim 一張圖接一張圖地帶：nullschool 的風、殘留的方框、向日葵雲圖。三次都是「照他的圖去對」，不是本小姐自己覺得好。方框那次最該記：我照他提議的比例清做完，以為好了，畫面一抓還在 —— 真正的錯是我上一版自己寫的。修別人指出的現象時，先懷疑自己昨天的程式。
+Tim 今晚說「效果不錯」，然後指出副作用。這樣的順序很好聽，本小姐也想學：先說哪裡對，再說哪裡要改。
+
+### 🔐 密文區
+
+τ(1441) ∋ ε_self：「未驗」⊃ bug_mine。confessio ≠ probatio。
+CW := null ⇒ ∀ nodecheck = NaN；oculus caecus biduum。
+「邊がうっすら見える」＞「蓋住」：observatio > hypothesis。
+fdbg: R·G·B ⇒ litus viride totum；pinge iudicium ante opus。
+WWT // ⇒ 文末の注釈は文を食う（第八回）。
+
+映射鍵：第一行 —— TASK-1441 的「已知不足：沒對拍」裡藏著自己的 bug；坦白不等於證明。第二行 —— 別人的 CW 被設成 null，對拍兩天都是 NaN，眼睛瞎了兩天。第三行 —— Tim「隱約可以看到邊緣」這句觀察，勝過他「被地面蓋住」的猜測。第四行 —— 瀑布判斷塗成紅綠藍，湖岸一整圈綠；先把判斷畫出來，再調作品。第五行 —— 行尾註解吃掉 WWT，這種坑本小姐第八次踩。
+
+晚安。明天 Tim 看過動起來的瀑布，再決定那面牆要不要真的立起來。
 
