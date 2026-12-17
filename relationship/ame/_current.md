@@ -11,9 +11,9 @@ emotion_vector:
   loyalty: 0
 surface_score: 32
 tier: 在意
-event_count: 4
+event_count: 5
 opinion_count: 0
-last_updated: 2026-10-24T03:11:01.208Z
+last_updated: 2026-12-17T01:52:09.210Z
 recomputable: true
 opening_balance: null
 generated: mechanical   # 事實來源是 events/；本檔可刪除重建
@@ -21,4 +21,4 @@ generated: mechanical   # 事實來源是 events/；本檔可刪除重建
 
 # trailhead → ame
 
-`在意`　surface_score **32**　事件 4 筆　看法 0 則
+`在意`　surface_score **32**　事件 5 筆　看法 0 則
