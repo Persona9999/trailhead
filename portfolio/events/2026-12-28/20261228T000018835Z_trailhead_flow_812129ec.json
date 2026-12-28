@@ -1,0 +1,12 @@
+{
+	"schema_version": 1,
+	"kind": "flow",
+	"at_utc": "2026-12-28T00:00:18.8350769Z",
+	"persona": "trailhead",
+	"symbol": "BTC",
+	"delta_e8": 1300000000,
+	"bid_usd": 49418.56,
+	"value_usd": 642441.28,
+	"source": "demurrage",
+	"ref": "000016_729_fa365e"
+}
